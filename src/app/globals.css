@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #050507;
+  --text-ivory: #f5f0eb;
+  --text-muted: #9ca3af;
+  --accent-cyan: #22d3ee;
+  --accent-magenta: #e84393;
+  --accent-crimson: #9e1b32;
+  --accent-cobalt: #1d4ed8;
+  --accent-blush: #f4a7b9;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.28);
+    color: #f5f0eb;
+  }
+
+  ::-moz-selection {
+    background-color: rgba(34, 211, 238, 0.28);
+    color: #f5f0eb;
+  }
+}
+
+/* Custom thin dark scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 240, 235, 0.22) #050507;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 240, 235, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+@layer components {
+  /* Dark frosted glass surface */
+  .glass-card {
+    @apply bg-[#050507]/55 backdrop-blur-xl border border-white/10;
+  }
+}
+
+@layer utilities {
+  /* Left-to-right editorial gradient scrim for legibility over full-bleed motion frames */
+  .scrim-ltr {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 5, 7, 0.88) 0%,
+      rgba(5, 5, 7, 0.68) 38%,
+      rgba(5, 5, 7, 0.28) 70%,
+      rgba(5, 5, 7, 0.08) 100%
+    );
+  }
+
+  .font-display-editorial {
+    font-family: var(--font-display), Georgia, serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
